@@ -1,0 +1,14 @@
+{% extends 'portal/base.html' %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<section class="portada">
+    <h1>Bienvenido a MiSistema</h1>
+    <p>Esta página es pública. Aquí encontrarás información general del sistema.
+       Para entrar a las demás secciones necesitas iniciar sesión.</p>
+</section>
+<section class="tarjetas">
+    <a class="tarjeta" href="{% url 'panel' %}"><h2>Panel</h2><p>Resumen general de tu cuenta.</p></a>
+    <a class="tarjeta" href="{% url 'reportes' %}"><h2>Reportes</h2><p>Consulta la información del sistema.</p></a>
+    <a class="tarjeta" href="{% url 'perfil' %}"><h2>Perfil</h2><p>Revisa tus datos de usuario.</p></a>
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'portal/base.html' %}
+{% block titulo %}Panel{% endblock %}
+{% block contenido %}
+<div class="caja">
+    <h1>Panel principal</h1>
+    <p>Hola, <strong>{{ user.username }}</strong>. Ingresaste a una sección protegida.</p>
+</div>
+{% endblock %}

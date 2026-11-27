@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Sistema de Acceso{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'portal/estilos.css' %}">
+</head>
+<body>
+    <header class="barra">
+        <a class="logo" href="{% url 'inicio' %}">MiSistema</a>
+        <nav>
+            <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="{% url 'panel' %}">Panel</a>
+            <a href="{% url 'reportes' %}">Reportes</a>
+            <a href="{% url 'perfil' %}">Perfil</a>
+        </nav>
+        <div class="sesion">
+            {% if user.is_authenticated %}
+                <span class="usuario"><span class="punto"></span>{{ user.username }}</span>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="boton boton-salir">Cerrar sesión</button>
+                </form>
+            {% else %}
+                <a class="boton" href="{% url 'login' %}">Iniciar sesión</a>
+            {% endif %}
+        </div>
+    </header>
+    <main class="contenedor">
+        {% block contenido %}{% endblock %}
+    </main>
+    <footer>Proyecto Django: login y control de acceso</footer>
+</body>
+</html>
